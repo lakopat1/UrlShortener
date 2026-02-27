@@ -22,5 +22,20 @@ public class LinksController : BaseController
         return Ok(links);
     }
 
+    // POST /api/links
+    [HttpPost]
+    public IActionResult Create([FromBody] Link link)
+    {
+        if (string.IsNullOrWhiteSpace(link.OriginalUrl))
+            return BadRequest("OriginalUrl не должен быть пустым");
+
+        var created = storage.Add(link);
+
+        if (!created)
+            return Conflict("Запись с таким ID уже существует");
+
+        return Ok(link);
+    }
+
 
 }
