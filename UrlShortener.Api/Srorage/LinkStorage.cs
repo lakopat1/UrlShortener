@@ -18,6 +18,9 @@ public class LinkStorage
         return Links;
     }
 
+    //Перенесли логику CRUD операций в LinkStorage, чтобы контроллеры были чище и не занимались бизнес-логикой.
+
+    // Добавление новой ссылки. Метод возвращает true, если ссылка успешно добавлена, иначе false (например, если ссылка с таким Id уже существует).
     public bool Add(Link link)
     {
         foreach (var item in Links)
@@ -38,6 +41,7 @@ public class LinkStorage
         return true;
     }
 
+    // Удаление ссылки по ее Id. Метод возвращает true, если ссылка найдена и успешно удалена, иначе false.
     public bool Remove(int id)
     {
         for (int i = 0; i < Links.Count; i++)
@@ -52,6 +56,7 @@ public class LinkStorage
         return false;
     }
 
+    // Обновление существующей ссылки по ее Id. Метод возвращает true, если ссылка найдена и успешно обновлена, иначе false.
     public bool UpdateLink(LinkDto linkDto, int id)
     {
         for (int i = 0; i < Links.Count; i++)
@@ -71,6 +76,7 @@ public class LinkStorage
         return false;
     }
 
+    // Получение ссылки по короткому коду
     public Link? GetByCode(string code)
     {
         foreach (var link in Links)
@@ -81,6 +87,10 @@ public class LinkStorage
         return null;
     }
 
+    // Увеличение счетчика кликов для ссылки по короткому коду - 
+    //при каждом переходе по короткой ссылке.
+    // Метод возвращает true, если ссылка найдена и счетчик кликов успешно увеличен, иначе false.
+
     public bool IncrementClicks(string code)
     {
         var link = GetByCode(code);
@@ -89,6 +99,8 @@ public class LinkStorage
         link.Clicks++;
         return true;
     }
+
+    //Если ShortCode пустой: Генерация короткого кода на основе GUID, обрезая его до 8 символов.
 
     private static string GenerateShortCode()
     {
