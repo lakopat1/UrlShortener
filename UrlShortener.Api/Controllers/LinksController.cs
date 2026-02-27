@@ -37,5 +37,19 @@ public class LinksController : BaseController
         return Ok(link);
     }
 
+    // PUT /api/links/{id}
+    [HttpPut("{id}")]
+    public IActionResult Update(int id, [FromBody] LinkDto dto)
+    {
+        // Учебная версия: если поле не прислали — ошибка
+        if (string.IsNullOrWhiteSpace(dto.OriginalUrl))
+            return BadRequest("OriginalUrl обязателен для обновления");
 
+        var updated = storage.UpdateLink(dto, id);
+
+        if (!updated)
+            return NotFound("Запись с таким ID не найдена");
+
+        return Ok();
+    }
 }
