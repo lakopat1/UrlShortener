@@ -6,6 +6,7 @@ namespace UrlShortener.Api.Controllers;
 [ApiController]
 public class RedirectController : ControllerBase
 {
+    // Этот контроллер предназначен для обработки перенаправлений по коротким ссылкам.
     private readonly LinkStorage storage;
 
     public RedirectController(LinkStorage storage)

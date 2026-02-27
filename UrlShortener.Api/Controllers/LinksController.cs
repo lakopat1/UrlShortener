@@ -14,6 +14,9 @@ public class LinksController : BaseController
         this.storage = storage;
     }
 
+    // Этот контроллер предназначен для управления ссылками: создание, обновление, удаление и получение списка всех ссылок.
+
+
     // GET /api/links
     [HttpGet]
     public IActionResult GetLinks()
