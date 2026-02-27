@@ -52,4 +52,16 @@ public class LinksController : BaseController
 
         return Ok();
     }
+
+    // DELETE /api/links/{id}
+    [HttpDelete("{id}")]
+    public IActionResult Delete(int id)
+    {
+        var removed = storage.Remove(id);
+
+        if (!removed)
+            return NotFound("Запись с таким ID не найдена");
+
+        return NoContent();
+    }
 }
