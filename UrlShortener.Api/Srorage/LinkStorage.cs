@@ -52,4 +52,46 @@ public class LinkStorage
         return false;
     }
 
+    public bool UpdateLink(LinkDto linkDto, int id)
+    {
+        for (int i = 0; i < Links.Count; i++)
+        {
+            if (Links[i].Id == id)
+            {
+                var link = Links[i];
+
+                if (!string.IsNullOrEmpty(linkDto.OriginalUrl))
+                {
+                    link.OriginalUrl = linkDto.OriginalUrl;
+                }
+
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public Link? GetByCode(string code)
+    {
+        foreach (var link in Links)
+        {
+            if (link.ShortCode == code)
+                return link;
+        }
+        return null;
+    }
+
+    public bool IncrementClicks(string code)
+    {
+        var link = GetByCode(code);
+        if (link == null) return false;
+
+        link.Clicks++;
+        return true;
+    }
+
+    private static string GenerateShortCode()
+    {
+        return Guid.NewGuid().ToString("N").Substring(0, 8);
+    }
 }
