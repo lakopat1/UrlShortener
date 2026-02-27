@@ -1,6 +1,4 @@
-using System;
 namespace UrlShortener.Api.Models;
-
 public class Link
 {
     public int Id { get; set; }                  // идентификатор записи
