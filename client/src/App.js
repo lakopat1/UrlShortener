@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useState } from "react";
 import "./App.css";
 
-const API_BASE = "http://localhost:5071";
+const API_BASE =
+    window.config?.API_URL ?? "http://localhost:5071";
 
 function App() {
     const [links, setLinks] = useState([]);
-    const [id, setId] = useState("");
     const [url, setUrl] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
@@ -18,6 +18,7 @@ function App() {
         try {
             const res = await fetch(`${API_BASE}/api/links`);
             if (!res.ok) throw new Error("Ошибка загрузки");
+
             const data = await res.json();
             setLinks(Array.isArray(data) ? data : []);
         } catch (e) {
@@ -43,7 +44,9 @@ function App() {
             const res = await fetch(`${API_BASE}/api/links`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ originalUrl: url.trim() }),
+                body: JSON.stringify({
+                    originalUrl: url.trim(),
+                }),
             });
 
             if (!res.ok) {
@@ -51,7 +54,6 @@ function App() {
                 throw new Error(text || "Ошибка создания");
             }
 
-            setId("");
             setUrl("");
             await loadLinks();
         } catch (e) {
@@ -90,16 +92,6 @@ function App() {
 
             <div className="card">
                 <div className="row">
-                    <div className="field" style={{ maxWidth: 220 }}>
-                        <div className="label">Id</div>
-                        <input
-                            className="input"
-                            placeholder="1"
-                            value={id}
-                            onChange={(e) => setId(e.target.value)}
-                        />
-                    </div>
-
                     <div className="field">
                         <div className="label">OriginalUrl</div>
                         <input
@@ -169,7 +161,9 @@ function App() {
                                                     </a>
                                                     <button
                                                         className="btn btnGhost"
-                                                        onClick={() => copyToClipboard(shortUrl)}
+                                                        onClick={() =>
+                                                            copyToClipboard(shortUrl)
+                                                        }
                                                     >
                                                         Copy
                                                     </button>
