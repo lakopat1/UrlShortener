@@ -6,23 +6,23 @@ namespace UrlShortener.Api.Controllers;
 [ApiController]
 public class RedirectController : ControllerBase
 {
-    private readonly IStorage _storage;
+    // Этот контроллер предназначен для обработки перенаправлений по коротким ссылкам.
+    private readonly LinkStorage storage;
 
-    public RedirectController(IStorage storage)
+    public RedirectController(LinkStorage storage)
     {
-        _storage = storage;
+        this.storage = storage;
     }
 
     [HttpGet("/{code:length(8)}")]
-    public async Task<IActionResult> RedirectToOriginal(string code)
+    public IActionResult RedirectToOriginal(string code)
     {
-        var link = await _storage.GetLinkAsync(code);
+        var link = storage.GetByCode(code);
 
-        if (link is null)
+        if (link == null)
             return NotFound("Короткая ссылка не найдена");
 
-        link.Clicks++;
-        await _storage.UpdateLinkAsync(link);
+        storage.IncrementClicks(code);
 
         return Redirect(link.OriginalUrl);
     }
