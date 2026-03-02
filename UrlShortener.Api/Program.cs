@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using UrlShortener.Api.DataContext;
 using UrlShortener.Api.Storage;
+using UrlShortener.Api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,11 +27,23 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+//Настройка middleware компонентов 
 app.UseCors();
 
-app.UseSwagger();
-app.UseSwaggerUI();
+// Swagger доступен только в режиме разработки
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseMiddleware<ConfigMiddleware>();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.MapControllers();
+
+// SPA fallback (вместо контроллера)
+app.MapFallbackToFile("index.html");
 
 app.Run();
