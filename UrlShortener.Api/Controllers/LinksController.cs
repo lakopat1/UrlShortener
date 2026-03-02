@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using UrlShortener.Api.Dto;
 using UrlShortener.Api.Models;
 using UrlShortener.Api.Storage;
+using System.Security.Cryptography;
 
 namespace UrlShortener.Api.Controllers;
 
@@ -29,10 +30,11 @@ public class LinksController : BaseController
         if (string.IsNullOrWhiteSpace(link.OriginalUrl))
             return BadRequest("OriginalUrl не должен быть пустым");
 
-        // если в твоей логике ShortCode генерируется на сервере — лучше генерировать тут/в сервисе
-        // link.ShortCode = ...
-
         link.CreatedAtUtc = DateTime.UtcNow;
+        link.Clicks = 0;
+
+        if (string.IsNullOrWhiteSpace(link.ShortCode))
+            link.ShortCode = GenerateShortCode(8);
 
         await _storage.AddLinkAsync(link);
         return Ok(link);
@@ -75,4 +77,19 @@ public class LinksController : BaseController
 
         return NoContent();
     }
+
+    private static string GenerateShortCode(int length = 8)
+    {
+        const string alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        var bytes = RandomNumberGenerator.GetBytes(length);
+        var chars = new char[length];
+
+        for (int i = 0; i < length; i++)
+            chars[i] = alphabet[bytes[i] % alphabet.Length];
+
+        return new string(chars);
+    }
+
+
+
 }

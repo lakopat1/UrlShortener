@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import "./App.css";
 
-const API_BASE = "http://localhost:5000";
+const API_BASE = "http://localhost:5071";
 
 function App() {
     const [links, setLinks] = useState([]);
@@ -34,12 +34,6 @@ function App() {
     async function createLink() {
         setError("");
 
-        const parsedId = Number(id);
-        if (!Number.isInteger(parsedId) || parsedId <= 0) {
-            setError("Id должен быть положительным числом");
-            return;
-        }
-
         if (!url.trim()) {
             setError("Введите URL");
             return;
@@ -49,7 +43,7 @@ function App() {
             const res = await fetch(`${API_BASE}/api/links`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ id: parsedId, originalUrl: url.trim() }),
+                body: JSON.stringify({ originalUrl: url.trim() }),
             });
 
             if (!res.ok) {
